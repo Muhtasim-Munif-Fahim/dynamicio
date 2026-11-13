@@ -21,6 +21,7 @@ first argument the error was raised with (`None` if there was none).
 | `EngineConfigurationError` | `dynamicio.configure()` gets an engine that dynamicio does not have, or another engine after the first read or write. It is also a `ValueError` |
 | `ModelEngineMismatchError` | The Pandera model of an IO object is not for the engine of the process, for example a `pandera.polars` model on the pandas engine. It is also a `TypeError` and a `ValueError` |
 | `WrongFrameError` | `write()` or `sink()` gets a frame of the other engine, for example a polars frame on the pandas engine. It is also a `TypeError` |
+| `UnknownEnvironmentError` | `IOConfig.get()` is asked for an environment the resource does not define. The message lists the defined environments and suggests the closest one. It is a `KeyError` |
 
 The full list, with docstrings, is in the [API reference](../reference/index.md#errors).
 

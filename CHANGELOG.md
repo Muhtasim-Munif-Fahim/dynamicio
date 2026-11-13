@@ -1,5 +1,9 @@
 # Changelog
 
+## v12.1.0
+
+- feat: `IOConfig.get()` for an environment that the resource does not define raises `UnknownEnvironmentError` instead of a bare `KeyError: 'LOCAL'`. The message names the source, the resource definition file and the environments the source defines, and suggests the closest name, e.g. `Source 'ORDERS' in orders.yaml has no environment 'LOCL'. Defined: LOCAL, CLOUD. Did you mean 'LOCAL'?`. `UnknownEnvironmentError` is a `KeyError`, so code that catches `KeyError` keeps working, and an unknown source key still raises the plain `KeyError`
+
 ## v12.0.0
 
 - refactor: one class per module. The parquet footer read, the `index_columns` option of a parquet write and the `index_column` option of a JSON resource are in `dynamicio.formats` (`formats.parquet.footer`, `formats.parquet.footers`, `formats.parquet.index`, `formats.json.index`). The ranged S3 file and the S3 upload are in `dynamicio.transport.s3` (`tail`, `upload`, `kept_open`). The polars migration is in `dynamicio.schema.migrate.to_polars`, one module for each class, and `PolarsMigration.migrate()` replaces the `migrate_to_polars()` function. These modules are new in 12.0.0: only the 12.0.0 release candidates have the old paths.
